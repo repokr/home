@@ -649,8 +649,11 @@ main{max-width:47rem;margin:0 auto;padding:2.4rem 1.3rem 3rem}
 a{color:var(--link);text-decoration:none;overflow-wrap:anywhere}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
-header.mast{text-align:center;margin-bottom:1.2rem}
+header.mast{position:relative;text-align:center;margin-bottom:1.2rem}
 h1{font-size:2.1em;font-weight:500;letter-spacing:.04em;margin:0 0 .2rem;line-height:1.2}
+.cv-download{position:absolute;right:0;top:.12rem;display:inline-flex;align-items:center;gap:.38rem;padding:.42rem .7rem;border:1px solid #abb8ce;border-radius:.3rem;font-size:.85rem;line-height:1.4}
+.cv-download:hover,.cv-download:focus-visible{background:#f1f5fb;border-color:var(--link);text-decoration:none}
+@media(max-width:40rem){.cv-download{position:static;margin:.35rem auto .55rem;min-height:44px}}
 .tagline{font-style:italic;margin:.1rem 0 .4rem}
 .contact{font-size:.84em;margin:.1rem 0}
 .contact .sep{padding:0 .35em}
@@ -698,6 +701,7 @@ footer.site{font-size:.8em;margin-top:2rem;border-top:.6px solid var(--rule);pad
 <main>
 <header class="mast">
 <h1>Sangyun Lee</h1>
+<a class="cv-download webonly" href="Sangyun_Lee_CV.pdf" download="Sangyun_Lee_CV.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download CV (PDF)</a>
 <p class="tagline">Competition Law · Digital Platform Regulation · Comparative Law (Korea, Japan &amp; the EU)</p>
 <p class="contact pos">Visiting Researcher &amp; NRF Global Research Program Fellow, Graduate School of Law, Osaka Metropolitan University</p>
 <p class="contact"><a href="mailto:sangyunl@korea.ac.kr">sangyunl@korea.ac.kr</a><span class="sep">·</span><a href="https://sangyunlee.org/">sangyunlee.org</a><span class="sep">·</span><a href="https://orcid.org/0000-0002-6778-6541">ORCID 0000-0002-6778-6541</a><span class="sep">·</span><a href="https://papers.ssrn.com/author=2725648">SSRN</a></p>
