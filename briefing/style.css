@@ -66,6 +66,7 @@ h3 { font-size: 1.05rem; line-height: 1.5; margin: 2rem 0 .5rem; }
 .body .src, .body p.blk-src + ul, .body p.blk-src + ol { font-size: .82rem; line-height: 1.6; }
 .body .src a, .body a { overflow-wrap: anywhere; }
 .body .src li { margin: .25rem 0; }
+.lead ~ article.body > h2[id^="sec-"] + ul > li + li { margin-top: .375rem; }
 .body blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
 .body hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .body code { font-size: .9em; background: var(--box); padding: 0 .2em; border-radius: 2px; }
