@@ -18,6 +18,8 @@
 .site-menu{gap:25px;font:500 15px/1.5 var(--sl-sans)}
 .site-head a,.site-foot a,.page a,#find a,.site-skip{color:var(--sl-link);text-decoration:none}
 .site-menu a{display:inline-flex;align-items:center;min-height:38px}
+.site-menu .briefing-link{gap:3px;white-space:nowrap}
+.site-menu .briefing-link span{font-size:.88em}
 .site-menu [aria-current],.switch [aria-current]{color:var(--sl-accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
 .site-menu a:hover,.site-foot a:hover,.page a:hover,#find a:hover{color:var(--sl-accent);text-decoration:underline;text-underline-offset:4px}
 .site-head .word:hover{color:var(--sl-link)}
@@ -146,11 +148,13 @@
  .year{grid-template-columns:78px minmax(0,1fr)}
  .site-foot{gap:12px}
 }
-@media(max-width:700px){
+@media(max-width:740px){
  .site-head{display:block;padding:22px 0 9px}
  .site-head .word{width:max-content;gap:10px}
  .site-menu{justify-content:space-between;gap:4px;margin-top:8px}
  .site-menu .lens{margin:0 -9px 0 -8px}
+}
+@media(max-width:700px){
  .intro{padding:26px 0 30px}.intro>p:first-child{font-size:22px}.page .position{font-size:16px}
  .columns,.year{display:block}.columns section+section{margin-top:35px}
  .library main,[data-site=cv] main{margin-top:30px}
