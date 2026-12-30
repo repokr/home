@@ -1,10 +1,10 @@
 :root {
-  --fg: #1d1d1f;
-  --muted: #6b6b70;
-  --bg: #fdfdfb;
-  --line: #e3e3de;
-  --accent: #1f5fa8;
-  --box: #f3f3ee;
+  --fg: var(--sl-text, #172940);
+  --muted: var(--sl-sub, #53647a);
+  --bg: #fff;
+  --line: var(--sl-rule, #d9e0e8);
+  --accent: var(--sl-link, #1f4273);
+  --box: #f3f6fa;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -22,13 +22,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   font-size: 1rem;
   line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-main, .site-foot { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1rem; }
+main, .briefing-foot { width: min(90%, 44rem); margin: 0 auto; padding: 2rem 0; }
 a { color: var(--accent); }
 h1 { font-size: 1.5rem; line-height: 1.4; margin: .5rem 0 .25rem; }
 h2 { font-size: 1.2rem; line-height: 1.45; margin: 2.5rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -84,8 +84,8 @@ h3 { font-size: 1.05rem; line-height: 1.5; margin: 2rem 0 .5rem; }
 .more { font-size: .9rem; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
 .pager .next { margin-left: auto; text-align: right; }
-.site-foot { font-size: .75rem; color: var(--muted); padding-top: 0; padding-bottom: 2rem; }
-.site-foot a { color: var(--muted); }
+.briefing-foot { font-size: .75rem; color: var(--muted); padding-top: 0; padding-bottom: 2rem; }
+.briefing-foot a { color: var(--muted); }
 /* 음성 브리핑 */
 .listen { margin: 1rem 0; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--box); }
 .listen-h { margin: 0 0 .4rem; font-size: .9rem; font-weight: 600; }
@@ -107,7 +107,7 @@ html { scroll-behavior: smooth; }
   :root { --fg: #000; --muted: #444; --bg: #fff; --line: #bbb; --accent: #000; --box: #fff; }
   body { font-size: 10.5pt; line-height: 1.6; }
   main { max-width: none; padding: 0; }
-  .pager, .site-foot, .to-top, .listen { display: none; }
+  .pager, .briefing-foot, .to-top, .listen { display: none; }
   .glance { border: 1px solid var(--line); }
   .lead { --lead-bg: #fff; border: 1px solid var(--line); border-left: 4px solid #000; break-inside: avoid; }
   h2, h3 { break-after: avoid; }
@@ -132,7 +132,7 @@ html:lang(ja) body {
     "Meiryo", "Noto Sans JP", sans-serif;
 }
 .lang-switch :lang(ko) {
-  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 @media print {
   .lang-switch { display: none; }
@@ -156,3 +156,56 @@ main:has(.listen) [id] { scroll-margin-top: 6.5rem; }
 
 /* 2026-12-14 본인 방문 집계 제외 스위치(site-stats 비콘이 보이게 함) */
 .ss-me { display: block; margin-top: 1.25rem; background: none; border: 0; padding: 0; color: var(--muted); font-size: .75rem; text-decoration: underline; cursor: pointer; }
+
+/* Homepage shell, with a narrower reading column for long Korean and Japanese issues. */
+body[data-site="briefing"] { background: var(--bg); color: var(--fg); }
+main > h1, main > section > h2, .body > h2, .list a {
+  font-family: var(--sl-serif, Georgia, serif);
+  font-weight: 600;
+  letter-spacing: -.022em;
+}
+html:lang(ja) main :is(h1, section > h2, .list a, .body > h2) {
+  font-family: "Source Serif 4", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  letter-spacing: normal;
+}
+main > h1 { font-size: clamp(1.55rem, 3vw, 2rem); margin: 0 0 .55rem; }
+main > .crumb { margin-bottom: .6rem; }
+main > section > h2 { font-size: 1.35rem; margin-top: 2rem; padding-top: 1.2rem; border-color: var(--sl-line, #8494a8); }
+main > .notice { border-left-color: var(--sl-accent, #8e4c2a); color: var(--fg); font-size: .89rem; padding: .7rem 1rem; }
+.lang-switch { font-size: .9rem; }
+.lang-switch [aria-current] { color: var(--sl-accent, #8e4c2a); }
+.lang-switch a { color: var(--accent); }
+.status-badge { font: 500 .75rem/1.55 var(--sl-sans, sans-serif); letter-spacing: normal; }
+main:has(.list) { width: min(90%, 952px); }
+main:has(.list) > .lang-switch { text-align: right; }
+main:has(.list) > .status-note { margin-top: .5rem; }
+.list li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: .86rem 0; }
+.list a { text-decoration: none; font-size: 1.09rem; font-weight: 500; line-height: 1.55; }
+.list a:hover, .more a:hover, .crumb a:hover { text-decoration: underline; text-underline-offset: .22em; color: var(--sl-accent); }
+.list .extra { font-variant-numeric: tabular-nums; margin-left: auto; font-size: .92rem; }
+.more a, .crumb a { text-decoration: none; color: var(--sl-accent); }
+.briefing-foot { border-top: 1px solid var(--line); padding: 1rem 0 2rem; width: min(90%, 952px); }
+@media (min-width: 48em) {
+  main:has(.list) { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  main:has(.list) > * { grid-column: 1 / -1; }
+  main:has(.list) > h1 { grid-column: 1; }
+  main:has(.list) > .lang-switch { grid-column: 2; }
+}
+@media (max-width: 47.99em) {
+  main { padding: 1.5rem 0; }
+  main:has(.list) > .lang-switch { text-align: left; margin-top: .25rem; }
+  .list li { column-gap: .5rem; }
+  .list a { font-size: 1rem; }
+  .list li:has(.extra) { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .list li:has(time:not([hidden])) time { grid-column: 1 / -1; }
+  html:lang(ja) .list a { word-break: keep-all; overflow-wrap: anywhere; }
+  .list .extra { max-width: 100%; font-size: .83rem; }
+  .list .extra.period { grid-column: 1 / -1; margin-left: 0; }
+  .status-badge { margin-left: .15rem; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  body[data-site="briefing"] { --sl-text: #e5ecf6; --sl-link: #a5c9ff; --sl-sub: #becce0; --sl-accent: #f1b794; --sl-line: #697c96; --sl-rule: #414e60; }
+  #find, .site-skip:focus { background: var(--bg); }
+  #find input { background: var(--box); }
+}
+@media print { main, main:has(.list) { display: block; width: 100%; } }
