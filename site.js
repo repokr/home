@@ -61,7 +61,12 @@
     try {
       const resp=await fetch("/library.json");
       if(!resp.ok)throw Error("Index unavailable");
-      entries=(await resp.json()).map(([kind,title,path,date,text])=>({kind,title,path,date,text,head:normalize(title),all:normalize([title,kind,date,text].join(" "))}));
+      const rows=await resp.json();
+      if (!rows.every(row=>Array.isArray(row) && row.length===5 && row.every(v=>typeof v==="string") &&
+          /^\/(?:cv|(?:blog|papers|linkedin(?:\/articles)?)\/[a-zA-Z0-9_-]+)\/$/.test(row[2]))) {
+        throw Error("Unexpected search record");
+      }
+      entries=rows.map(([kind,title,path,date,text])=>({kind,title,path,date,text,head:normalize(title),all:normalize([title,kind,date,text].join(" "))}));
       search();
     }catch{message.textContent="The search index could not be loaded. Close and reopen to retry."}
   });
