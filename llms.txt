@@ -8,6 +8,14 @@ Google Scholar: https://scholar.google.com/citations?user=yRL37bYAAAAJ
 SSRN author page: https://papers.ssrn.com/author=2725648
 LinkedIn: https://www.linkedin.com/in/sangyunl/
 
+## Site sections
+
+- [Home](https://sangyunlee.org/)
+- [Research](https://sangyunlee.org/papers/)
+- [Writing](https://sangyunlee.org/blog/)
+- [LinkedIn posts](https://sangyunlee.org/linkedin/)
+- [LinkedIn articles](https://sangyunlee.org/linkedin/articles/)
+
 ## Research interests
 
 East Asian competition law and policy; digital platform and AI regulation; abuse of economic dependence and superior bargaining position; comparative competition law of Korea, Japan, and the EU; law and technology; institutional design and overlapping enforcement; merger control and industrial policy.
