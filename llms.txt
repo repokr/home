@@ -12,7 +12,7 @@ LinkedIn: https://www.linkedin.com/in/sangyunl/
 
 - [Home](https://sangyunlee.org/)
 - [Research](https://sangyunlee.org/papers/)
-- [Writing](https://sangyunlee.org/blog/)
+- [Blog](https://sangyunlee.org/blog/)
 - [LinkedIn posts](https://sangyunlee.org/linkedin/)
 - [LinkedIn articles](https://sangyunlee.org/linkedin/articles/)
 
